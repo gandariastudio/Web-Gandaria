@@ -16,12 +16,14 @@ import { initPixelStats } from './pixel-stat';
 import { initQuoteDeck } from './quote-deck';
 import { initContactForms } from './contact-form';
 import { initNumberFlows } from './number-flow';
+import { initLogoWall } from './logo-wall';
 
 gsap.registerPlugin(ScrollTrigger);
 
 initMenu();
 initContactForms();
 initKineticWordmarks();
+initLogoWall();
 initNumberFlows(!prefersReducedMotion());
 initAdaptiveHeader();
 initBackToTop();

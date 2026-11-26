@@ -18,7 +18,7 @@ const items = (await adminListClients(db)).map((c) => ({
 ---
 
 <AdminLayout title="Clients">
-  <ListPage title="Clients" description="Logos on the home page and /about, in this order." newHref="/admin/clients/new" newLabel="New client" count={items.length} noun="client" sortable>
+  <ListPage title="Clients" description="Logos on the home page and /about. Only the first five are shown, so drag the five you want to the top." newHref="/admin/clients/new" newLabel="New client" count={items.length} noun="client" sortable>
     <ItemGrid items={items} base="/admin/clients" noun="client" sortable contain />
   </ListPage>
 </AdminLayout>

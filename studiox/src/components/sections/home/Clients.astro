@@ -11,7 +11,25 @@ interface Props {
 }
 
 const { class: className, rowHead = false } = Astro.props;
-const clients = await listClients(await getDb());
+/** One row on desktop: the first five logos in the admin's order. */
+const LOGO_LIMIT = 5;
+const clients = (await listClients(await getDb())).slice(0, LOGO_LIMIT);
+
+/**
+ * Each logo is drawn as a mask, so only its transparent shape shows. Uploads with a solid
+ * background would show as a filled box; scripts/logo-wall.ts checks a small probe of each logo
+ * and, when its corners are opaque, swaps in a copy with the plain background removed
+ * (Cloudinary e_make_transparent). Transparent logos are left alone, so a black logo stays whole.
+ */
+const logo = (c: (typeof clients)[number]) => {
+  const src = imageSrc(c.logo, CLOUDINARY_CLOUD_NAME, c.displayWidth * 3);
+  if (!c.logo.publicId || !CLOUDINARY_CLOUD_NAME) return { src };
+  return {
+    src,
+    clean: src.replace('/image/upload/', '/image/upload/e_make_transparent:30/'),
+    probe: `https://res.cloudinary.com/${CLOUDINARY_CLOUD_NAME}/image/upload/c_limit,w_64,f_png/${c.logo.publicId}`,
+  };
+};
 ---
 
 <section class={cn('bg-fog px-5 pt-16 pb-20 md:px-8 md:pt-20 md:pb-24 xl:px-10 xl:pt-24 xl:pb-[120px]', className)} data-cursor="Clients">
@@ -22,20 +40,25 @@ const clients = await listClients(await getDb());
     </div>
     <ul class="logo-wall grid grid-cols-2 gap-2 md:grid-cols-3 min-[1200px]:grid-cols-5" aria-label="Clients">
       {
-        clients.map((c) => (
-          <li class="logo-wall__cell" title={c.name}>
-            <i aria-hidden="true" />
-            <i aria-hidden="true" />
-            <i aria-hidden="true" />
-            <i aria-hidden="true" />
-            <span
-              class="logo-wall__mark"
-              role="img"
-              aria-label={c.name}
-              style={`width:${c.displayWidth}px;height:${c.displayHeight}px;--mask:url(${imageSrc(c.logo, CLOUDINARY_CLOUD_NAME, c.displayWidth * 3)})`}
-            />
-          </li>
-        ))
+        clients.map((c) => {
+          const l = logo(c);
+          return (
+            <li class="logo-wall__cell" title={c.name}>
+              <i aria-hidden="true" />
+              <i aria-hidden="true" />
+              <i aria-hidden="true" />
+              <i aria-hidden="true" />
+              <span
+                class="logo-wall__mark"
+                role="img"
+                aria-label={c.name}
+                style={`width:${c.displayWidth}px;height:${c.displayHeight}px;--mask:url(${l.src})`}
+                data-logo-clean={l.clean}
+                data-logo-probe={l.probe}
+              />
+            </li>
+          );
+        })
       }
     </ul>
   </div>
