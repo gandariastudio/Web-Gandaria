@@ -11,27 +11,41 @@ const p = project;
 ---
 
 <!--
-  The cover keeps its 4:3 upload shape (like Dribbble) so nothing is cropped. Below 1200px the card
-  is too small to carry the caption over the image, so the caption sits under it instead. The
-  caption is one column so a long services list wraps instead of squeezing the title.
+  The cover keeps its 4:3 upload shape (like Dribbble) so nothing is cropped. The caption sits under
+  the cover on every breakpoint: the title on the left (at most two lines), sector · year on the right.
+  On hover a 1px underline grows from the middle of the title (.card-title), and shrinks back on leave.
 -->
-<a href={`/work/${project.slug}`} class="group relative flex w-full flex-col gap-4 lg:block" data-project-card>
+<a href={`/work/${project.slug}`} class="group relative flex w-full flex-col gap-4" data-project-card>
   <div class="project-media relative aspect-[4/3] w-full overflow-hidden rounded-[10px] bg-[#f3f3f5]" data-cursor-zone-target data-img-reveal>
     <div class="absolute inset-0" data-parallax-img>
       <CmsImage image={p.cover} widths={[700, 1100, 1400]} sizes="(min-width: 810px) 50vw, 100vw" class="size-full object-cover" />
     </div>
-    <div class="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(#0000_45%,#000000b8_100%)] lg:block"></div>
-    <!-- On hover the bottom darkens further so the caption stays readable over busy covers. -->
-    <div
-      class="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(#0000_25%,#000000e6_100%)] opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100 group-focus-visible:opacity-100 lg:block">
-    </div>
   </div>
-  <div class="pointer-events-none flex flex-col items-start gap-3 px-1 lg:absolute lg:inset-x-0 lg:bottom-0 lg:px-6 lg:pb-6 lg:text-paper xl:px-7 xl:pb-7">
-    <p class="type-label flex flex-wrap items-center gap-1.5 text-muted lg:text-paper/70">
-      <span>{p.sector}</span><span>·</span><span>{p.year}</span>
+  <div class="pointer-events-none flex items-start justify-between gap-6 px-1">
+    <h3 class="type-h4 line-clamp-2 max-w-[440px] [text-wrap:balance]" data-no-text-reveal>
+      <span class="card-title">{p.title}</span>
+    </h3>
+    <p class="type-small shrink-0 whitespace-nowrap pt-0.5 text-right text-muted">
+      {p.sector} · {p.year}
     </p>
-    <h3 class="type-h3 max-w-[560px] [text-wrap:balance]">{p.title}</h3>
-    <p class="type-small line-clamp-3 max-w-[460px] text-muted [text-wrap:pretty] lg:text-paper/78">{p.summary}</p>
-    <p class="type-label line-clamp-2 max-w-[560px] lg:text-paper/90">{p.services}</p>
   </div>
 </a>
+
+<style>
+  .card-title {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 50% 100%;
+    background-size: 0% 1px;
+    padding-bottom: 1px;
+    transition: background-size 0.45s var(--ease-sine);
+  }
+  @media (hover: hover) {
+    a:hover .card-title {
+      background-size: 100% 1px;
+    }
+  }
+  a:focus-visible .card-title {
+    background-size: 100% 1px;
+  }
+</style>

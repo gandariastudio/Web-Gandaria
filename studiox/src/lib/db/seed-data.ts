@@ -512,10 +512,6 @@ export const seedSettings: { email: string; socialLinks: SocialLink[]; bookingFr
     {
       "label": "Instagram",
       "href": "https://www.instagram.com"
-    },
-    {
-      "label": "GitHub",
-      "href": "https://github.com"
     }
   ],
   "bookingFrom": "Q1 2027"

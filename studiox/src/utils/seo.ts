@@ -1,9 +1,10 @@
 export const SITE_URL = import.meta.env.SITE ?? 'https://www.gandariastudio.com';
 export const SITE_NAME = 'Gandaria Studio';
-export const DEFAULT_TITLE = 'Gandaria Studio | Brand Identity & Website Design Studio';
+export const DEFAULT_TITLE = 'Gandaria Studio: Brands & Websites for Growing Businesses';
 export const DEFAULT_DESCRIPTION =
-  'Independent brand and website design studio based in Indonesia, working with clients worldwide. Brand identity, websites and content from one senior team.';
-export const DEFAULT_IMAGE = '/og-image.jpg';
+  'Outgrown how your business looks? Gandaria builds brand identities, websites and content for growing companies worldwide.';
+/** 1200×630. A new file name (not an overwrite) so LinkedIn, WhatsApp and Facebook fetch it fresh. */
+export const DEFAULT_IMAGE = '/og-image-2026.jpg';
 
 export interface PageMeta {
   title: string;
