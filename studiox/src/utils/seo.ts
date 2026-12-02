@@ -1,6 +1,6 @@
 export const SITE_URL = import.meta.env.SITE ?? 'https://www.gandariastudio.com';
 export const SITE_NAME = 'Gandaria Studio';
-export const DEFAULT_TITLE = 'Gandaria Studio: Brands & Websites for Growing Businesses';
+export const DEFAULT_TITLE = 'Gandaria Studio: Brands, Websites & Content for Growing Businesses';
 export const DEFAULT_DESCRIPTION =
   'Outgrown how your business looks? Gandaria builds brand identities, websites and content for growing companies worldwide.';
 /** 1200×630. A new file name (not an overwrite) so LinkedIn, WhatsApp and Facebook fetch it fresh. */
