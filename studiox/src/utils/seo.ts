@@ -4,7 +4,7 @@ export const DEFAULT_TITLE = 'Gandaria Studio: Brands, Websites & Content for Gr
 export const DEFAULT_DESCRIPTION =
   'Outgrown how your business looks? Gandaria builds brand identities, websites and content for growing companies worldwide.';
 /** 1200×630. A new file name (not an overwrite) so LinkedIn, WhatsApp and Facebook fetch it fresh. */
-export const DEFAULT_IMAGE = '/og-image-2026.jpg';
+export const DEFAULT_IMAGE = '/og-image-2026-12.jpg';
 
 export interface PageMeta {
   title: string;
