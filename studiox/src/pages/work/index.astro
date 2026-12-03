@@ -9,6 +9,9 @@ import NextStep from '@/components/sections/shared/NextStep.astro';
 import { workPage } from '@/data/pages';
 
 const projects = await listProjects(await getDb());
+
+/** A word joiner after each hyphen stops a line break inside a word like "E-commerce". */
+const keepHyphens = (title: string) => title.replace(/-/g, '-⁠');
 ---
 
 <BaseLayout title={workPage.seo.title} description={workPage.seo.description} jsonLd={breadcrumbLd([['Work', '/work']])}>
@@ -31,7 +34,7 @@ const projects = await listProjects(await getDb());
                     <span class="text-muted">·</span>
                     <span class="text-muted">{p.year}</span>
                   </p>
-                  <h2 class="project-title">{p.title}</h2>
+                  <h2 class="project-title">{keepHyphens(p.title)}</h2>
                 </div>
                 <div class="flex flex-col gap-4 md:flex-1 md:pt-2">
                   <p class="type-h4 max-w-[520px] text-muted">{p.summary}</p>
@@ -59,9 +62,10 @@ const projects = await listProjects(await getDb());
     }
   }
   .project-title {
-    font-size: 48px;
+    font-size: 44px;
     line-height: 1;
     letter-spacing: -0.045em;
+    text-wrap: balance;
   }
   @media (width >= 810px) {
     .project-title {
@@ -70,7 +74,7 @@ const projects = await listProjects(await getDb());
   }
   @media (width >= 1440px) {
     .project-title {
-      font-size: 96px;
+      font-size: 80px;
     }
   }
 </style>
