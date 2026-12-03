@@ -27,8 +27,8 @@ const keepHyphens = (title: string) => title.replace(/-/g, '-⁠');
               <div class="cover relative aspect-[4/3] overflow-clip" data-cover data-img-reveal>
                 <CmsImage image={p.cover} widths={[800, 1400, 2400]} sizes="(min-width: 1440px) 1360px, 100vw" class="cover__img absolute inset-0 size-full object-cover" />
               </div>
-              <div class="flex flex-col gap-6 md:flex-row md:gap-10" data-reveal>
-                <div class="flex flex-col gap-3 md:flex-1">
+              <div class="flex flex-col gap-6 md:flex-row md:gap-[60px]" data-reveal>
+                <div class="flex flex-col gap-3 md:min-w-0 md:flex-1">
                   <p class="type-label flex items-center gap-2.5">
                     <span class="text-cobalt">{p.sector}</span>
                     <span class="text-muted">·</span>
@@ -36,8 +36,9 @@ const keepHyphens = (title: string) => title.replace(/-/g, '-⁠');
                   </p>
                   <h2 class="project-title">{keepHyphens(p.title)}</h2>
                 </div>
-                <div class="flex flex-col gap-4 md:flex-1 md:pt-2">
-                  <p class="type-h4 max-w-[520px] text-muted">{p.summary}</p>
+                <!-- Sits against the right edge (the title column takes the rest), left-aligned, at most 520px wide. -->
+                <div class="flex flex-col gap-4 md:w-1/2 md:max-w-[520px] md:shrink-0 md:pt-2">
+                  <p class="type-h4 text-muted">{p.summary}</p>
                   <p class="type-small">{p.services}</p>
                   <p class="type-small text-cobalt">View project →</p>
                 </div>
